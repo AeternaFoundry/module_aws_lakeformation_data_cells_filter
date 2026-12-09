@@ -15,6 +15,8 @@ Optional:
         - table_catalog_id (required)
         - table_name (required)
         - version_id (optional)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -35,6 +37,9 @@ EOT
       table_name       = string
       version_id       = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 

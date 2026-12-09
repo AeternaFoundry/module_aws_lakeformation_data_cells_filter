@@ -31,5 +31,12 @@ resource "aws_lakeformation_data_cells_filter" "lakeformation_data_cells_filters
       version_id       = table_data.value.version_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
